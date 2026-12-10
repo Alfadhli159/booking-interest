@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجّل اهتمامك بنظام حجز مواعيد لمنشأتك</title>
+<meta name="description" content="نقيس اهتمام أصحاب المنشآت الخدمية بنظام حجز مواعيد إلكتروني: العميل يحجز بنفسه ويصله تذكير تلقائي. سجّل اهتمامك بموافقتك.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:"El Messiri";font-weight:700;font-display:swap;src:url(fonts/el-messiri-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:"El Messiri";font-weight:700;font-display:swap;src:url(fonts/el-messiri-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Almarai;font-weight:400;font-display:swap;src:url(fonts/almarai-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Almarai;font-weight:700;font-display:swap;src:url(fonts/almarai-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Almarai;font-weight:400;font-display:swap;src:url(fonts/almarai-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Almarai;font-weight:700;font-display:swap;src:url(fonts/almarai-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --sun:#F2B21A;        /* ground */
+  --sun-deep:#D99A00;
+  --ink:#16130C;
+  --ink-soft:#3A3426;
+  --paper:#FFFFFF;
+  --mist:#F6F3EA;
+  --tq:#C9F1E8;         /* ticket: light turquoise */
+  --tq-deep:#0E7C70;
+  --signal:#C2321B;     /* stamp red, single use */
+  --link:#1B3E9A;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"El Messiri","Almarai",system-ui,sans-serif;
+  --body:Almarai,"Segoe UI",Tahoma,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sun);color:var(--ink);font:400 1.0625rem/1.75 var(--body);-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--sun)}
+a{color:var(--link);text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;inset-inline-start:1rem;top:-4rem;background:var(--ink);color:var(--sun);padding:.6rem 1rem;border-radius:.5rem;z-index:9}
+.skip:focus{top:1rem}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+.mark{font:700 1.35rem/1 var(--display);letter-spacing:0;display:flex;align-items:center;gap:.6rem}
+.mark i{display:inline-block;width:.85rem;height:.85rem;background:var(--ink);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.bar a.cta-lite{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:.1rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,5rem);align-items:start;padding:clamp(1.5rem,4vw,3.5rem) 0 clamp(3rem,7vw,6rem)}
+h1{font:700 clamp(2.4rem,5.6vw,4.9rem)/1.15 var(--display);margin:0 0 1.25rem;letter-spacing:-.01em;text-wrap:balance}
+.lede{font-size:clamp(1.1rem,1.6vw,1.3rem);max-width:34rem;margin:0 0 2rem;color:var(--ink)}
+.scraps{list-style:none;margin:0 0 2rem;padding:0;display:grid;gap:.7rem;max-width:36rem}
+.scraps li.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.4rem 1rem;background:rgba(255,255,255,.55);border-radius:.7rem;padding:.65rem .9rem}
+.scraps .bad,.scraps .good{display:flex;align-items:center;gap:.55rem;font-weight:700}
+.scraps .bad{color:var(--ink)}
+.scraps .good{color:var(--ink);background:var(--ink);color:var(--sun);padding:.25rem .75rem .25rem .6rem;border-radius:2rem;font-size:.95rem;white-space:nowrap}
+.scraps svg{flex:none}
+.scraps li.final{background:var(--ink);color:var(--sun);padding:.6rem 1rem;border-radius:.7rem;font-weight:700;display:block}
+@media (max-width:520px){.scraps li.row{grid-template-columns:1fr}.scraps .good{justify-self:start}}
+.proof{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0;padding:0;list-style:none;font-weight:700}
+.proof li{display:flex;align-items:center;gap:.5rem}
+.proof svg{flex:none}
+
+/* ticket form */
+.ticket{position:relative;background:var(--tq);color:var(--ink);border-radius:1.1rem;padding:2rem 1.75rem 1.6rem;box-shadow:0 1px 0 rgba(22,19,12,.12),0 22px 40px -18px rgba(22,19,12,.45),0 6px 12px -6px rgba(22,19,12,.25);transform:rotate(-1deg);transition:transform .6s var(--ease)}
+.ticket:focus-within{transform:rotate(0)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:5.3rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sun);box-shadow:inset 0 2px 3px rgba(22,19,12,.18)}
+.ticket::before{inset-inline-start:-.8rem}
+.ticket::after{inset-inline-end:-.8rem}
+.ticket h2{font:700 1.7rem/1.2 var(--display);margin:0 0 .35rem}
+.ticket .sub{margin:0 0 1.4rem;color:var(--ink-soft);font-size:.98rem}
+.perf{border:0;border-top:2px dashed rgba(14,124,112,.6);margin:0 0 1.3rem}
+.field{display:grid;gap:.35rem;margin-bottom:1rem}
+label,legend{font-weight:700;font-size:.95rem}
+.opt{font-weight:400;color:var(--ink-soft)}
+input[type=text],input[type=tel],input[type=email],select{width:100%;font:inherit;color:var(--ink);background:#FFFFFF;border:2px solid transparent;border-bottom-color:rgba(14,124,112,.55);border-radius:.6rem;padding:.8rem .9rem;min-height:3rem;transition:border-color .2s,background .2s}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%2316130C' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l6 6 6-6'/%3E%3C/svg%3E");background-position:left .95rem center;background-size:.9rem auto;background-repeat:no-repeat;padding-inline-start:2.6rem}
+input:hover,select:hover{background:#F2FBF8}
+input:focus,select:focus{outline:none;border-color:var(--tq-deep);background:#FFFFFF}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--signal);background:#FFF3F0}
+.err{color:var(--signal);font-size:.88rem;font-weight:700;min-height:0}
+.field[hidden]{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+fieldset{border:0;padding:0;margin:1.2rem 0 1rem}
+.consent{display:grid;grid-template-columns:auto 1fr;gap:.75rem;align-items:start;padding:.7rem .8rem;border-radius:.6rem;background:#FFFFFF;margin-top:.55rem;cursor:pointer}
+.consent:hover{background:#F2FBF8}
+.consent input{appearance:none;width:1.5rem;height:1.5rem;margin:.15rem 0 0;border:2px solid var(--ink);border-radius:.35rem;background:var(--paper);display:grid;place-content:center;cursor:pointer}
+.consent input::after{content:"";width:.8rem;height:.45rem;border:3px solid #fff;border-top:0;border-inline-end:0;transform:rotate(-45deg) scale(0);transition:transform .18s var(--ease);margin-top:-.15rem}
+.consent input:checked{background:var(--tq-deep);border-color:var(--tq-deep)}
+.consent input:checked::after{transform:rotate(-45deg) scale(1)}
+.consent span{font-size:.93rem;line-height:1.65}
+.consent b{display:block;font-size:1rem}
+.small{font-size:.85rem;color:var(--ink-soft);margin:.9rem 0 1.1rem;line-height:1.65}
+button.go{width:100%;min-height:3.4rem;font:700 1.15rem var(--display);color:var(--sun);background:var(--ink);border:0;border-radius:.7rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s var(--ease);box-shadow:0 8px 0 -4px rgba(22,19,12,.28)}
+button.go:hover{transform:translateY(-2px);box-shadow:0 12px 0 -4px rgba(22,19,12,.28)}
+button.go:active{transform:translateY(1px)}
+button.go[disabled]{opacity:.6;cursor:progress}
+.status{margin-top:.8rem;font-weight:700;min-height:1.4rem}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+
+.done{display:none;text-align:center;padding:2.2rem .5rem 1rem}
+.done h2{font:700 1.9rem/1.2 var(--display);margin:0 0 .6rem}
+.done p{margin:.4rem 0;color:var(--ink-soft)}
+.stamp{display:inline-grid;place-items:center;width:5.2rem;height:5.2rem;border:4px solid var(--signal);border-radius:50%;color:var(--signal);font:700 1.05rem var(--display);transform:rotate(-12deg);margin-bottom:1rem;animation:stamp .55s var(--ease) both}
+.ticket.sent form{display:none}
+.ticket.sent .done{display:block}
+.ticket.sent{animation:tear .7s var(--ease)}
+@keyframes stamp{from{transform:rotate(-12deg) scale(2.2);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+@keyframes tear{0%{transform:rotate(-1deg)}35%{transform:rotate(2.4deg) translateY(-6px)}100%{transform:rotate(-1deg)}}
+
+/* lower sections */
+.band{background:var(--ink);color:var(--paper);padding:clamp(3rem,7vw,6rem) 0}
+.band h2,.light h2{font:700 clamp(1.9rem,3.6vw,3rem)/1.2 var(--display);margin:0 0 2rem;text-wrap:balance}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:46rem}
+.steps li{display:grid;grid-template-columns:7rem 1fr;gap:1.5rem;padding:1.6rem 0;border-top:1px solid rgba(255,255,255,.22);align-items:baseline}
+.steps li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.steps b{font:700 1.5rem/1.3 var(--display);color:var(--sun)}
+.steps span{color:#E9E4D3;font-size:1.08rem}
+.light{background:var(--paper);padding:clamp(3rem,7vw,5.5rem) 0}
+.who{display:flex;flex-wrap:wrap;gap:.7rem;padding:0;margin:0 0 1.6rem;list-style:none}
+.who li{padding:.55rem 1.1rem;border:2px solid var(--ink);border-radius:2rem;font-weight:700;background:var(--sun)}
+.who li:nth-child(3n+2){background:var(--paper)}
+.note{max-width:46rem;color:var(--ink-soft)}
+.privacy{background:var(--mist);padding:clamp(2.5rem,6vw,4.5rem) 0}
+.privacy h2{font:700 1.8rem/1.3 var(--display);margin:0 0 1.2rem}
+.privacy dl{display:grid;grid-template-columns:12rem 1fr;gap:.9rem 1.5rem;max-width:56rem;margin:0}
+.privacy dt{font-weight:700}
+.privacy dd{margin:0;color:var(--ink-soft)}
+footer{background:var(--ink);color:#CFC8B2;padding:2rem 0 2.4rem;font-size:.92rem}
+footer b{color:var(--paper)}
+footer a{color:var(--sun)}
+
+/* motion: one authored moment, scraps cross out in sequence */
+@media (prefers-reduced-motion:no-preference){
+  .scraps li.row .good{animation:pop .5s var(--ease) both}
+  .scraps li:nth-child(1) .good{animation-delay:.7s}
+  .scraps li:nth-child(2) .good{animation-delay:1.1s}
+  .scraps li:nth-child(3) .good{animation-delay:1.5s}
+  .scraps li:nth-child(4) .good{animation-delay:1.9s}
+  .scraps li.final{animation:rise .6s var(--ease) 2.3s both}
+  .hero > div:first-child > *{animation:rise .7s var(--ease) both}
+  .hero > div:first-child > :nth-child(2){animation-delay:.08s}
+  .ticket{animation:rise .8s var(--ease) .15s both}
+}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateX(8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .steps li{grid-template-columns:1fr;gap:.3rem}
+  .privacy dl{grid-template-columns:1fr;gap:.2rem}
+  .privacy dt{margin-top:.8rem}
+  .ticket{transform:none}
+  .ticket::before,.ticket::after{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#register">انتقل إلى نموذج التسجيل</a>
+
+<header class="wrap bar">
+  <div class="mark"><i aria-hidden="true"></i><span>AlfaX10</span></div>
+  <a class="cta-lite" href="#register">سجّل اهتمامك</a>
+</header>
+
+<main>
+<section class="wrap hero" aria-labelledby="h">
+  <div>
+    <h1 id="h">كم موعداً ضاع عليك بين المكالمات والرسائل؟</h1>
+    <p class="lede">نقيس اهتمام أصحاب المنشآت الخدمية بفكرة نظام حجز مواعيد إلكتروني: العميل يحجز بنفسه في أي وقت، ويصله تذكير تلقائي، وأنت ترى كل مواعيدك في مكان واحد.</p>
+    <ul class="scraps" aria-label="مشكلات نريد أن ننهيها">
+      <li class="row"><span class="bad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2321B" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>اتصال فائت لم يُرَدّ عليه</span></span><span class="good"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2B21A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>النظام يفكّك منها</span></span></li>
+      <li class="row"><span class="bad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2321B" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>رسالة واتساب ضاعت بين الرسائل</span></span><span class="good"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2B21A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>النظام يفكّك منها</span></span></li>
+      <li class="row"><span class="bad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2321B" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>موعدان في الوقت نفسه</span></span><span class="good"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2B21A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>النظام يفكّك منها</span></span></li>
+      <li class="row"><span class="bad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2321B" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>كم إيراد محتمل ضاع عليك</span></span><span class="good"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2B21A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>النظام يفكّك منه</span></span></li>
+      <li class="final">مواعيد منظمة في مكان واحد</li>
+    </ul>
+    <ul class="proof">
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16130C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>التسجيل مجاني ولا يلزمك بشيء</li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16130C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>تختار بنفسك كيف نتواصل معك</li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16130C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>تسحب موافقتك متى شئت</li>
+    </ul>
+  </div>
+
+  <div class="ticket" id="register">
+    <form id="f" novalidate autocomplete="on">
+      <h2>سجّل اهتمامك</h2>
+      <p class="sub">دقيقة واحدة. بياناتك تصل إلى مؤسسة ألفا إكس 10 للتكنولوجيا فقط.</p>
+      <hr class="perf">
+
+      <div class="field">
+        <label for="biz">اسم المنشأة</label>
+        <input id="biz" name="biz" type="text" required autocomplete="organization" aria-describedby="e-biz">
+        <div class="err" id="e-biz" role="alert"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="kind">نوع النشاط</label>
+          <select id="kind" name="kind" required aria-describedby="e-kind">
+            <option value="">اختر</option>
+            <option>صالون نسائي</option>
+            <option>حلاق رجالي</option>
+            <option>سبا ومساج</option>
+            <option>عيادة أسنان</option>
+            <option>عيادة جلدية وتجميل</option>
+            <option>مركز تدريب</option>
+            <option>نادٍ رياضي</option>
+            <option>غسيل وعناية سيارات</option>
+            <option>نشاط آخر</option>
+          </select>
+          <div class="err" id="e-kind" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="city">المدينة</label>
+          <input id="city" name="city" type="text" required autocomplete="address-level2" aria-describedby="e-city">
+          <div class="err" id="e-city" role="alert"></div>
+        </div>
+      </div>
+      <div class="field" id="otherWrap" hidden>
+        <label for="other">اكتب نشاطك</label>
+        <input id="other" name="other" type="text" maxlength="80" aria-describedby="e-other">
+        <div class="err" id="e-other" role="alert"></div>
+      </div>
+      <div class="field">
+        <label for="who">الاسم</label>
+        <input id="who" name="who" type="text" required autocomplete="name" aria-describedby="e-who">
+        <div class="err" id="e-who" role="alert"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="tel">رقم الجوال</label>
+          <input id="tel" name="tel" type="tel" inputmode="tel" dir="ltr" placeholder="05XXXXXXXX" required autocomplete="tel" aria-describedby="e-tel" style="text-align:right">
+          <div class="err" id="e-tel" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="mail">البريد <span class="opt">(اختياري)</span></label>
+          <input id="mail" name="mail" type="email" dir="ltr" autocomplete="email" aria-describedby="e-mail" style="text-align:right">
+          <div class="err" id="e-mail" role="alert"></div>
+        </div>
+      </div>
+
+      <fieldset aria-describedby="e-consent">
+        <legend>كيف تسمح لنا بالتواصل معك؟ <span class="opt">(اختر واحداً على الأقل)</span></legend>
+        <label class="consent"><input type="checkbox" name="c_mail" value="1"><span><b>البريد الإلكتروني</b>أوافق على أن تراسلني مؤسسة ألفا إكس 10 للتكنولوجيا بالبريد الإلكتروني بشأن حلول إدارة المواعيد والحجوزات.</span></label>
+        <label class="consent"><input type="checkbox" name="c_wa" value="1"><span><b>واتساب</b>أوافق على أن تراسلني مؤسسة ألفا إكس 10 للتكنولوجيا على واتساب بشأن حلول إدارة المواعيد والحجوزات.</span></label>
+        <div class="err" id="e-consent" role="alert"></div>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true"><label>لا تملأ هذا الحقل<input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
+
+      <p class="small">الموافقة اختيارية ويمكنك سحبها في أي وقت بمراسلة <a href="mailto:info@alfax10.com">info@alfax10.com</a>. تفاصيل التعامل مع بياناتك في <a href="#privacy">إشعار الخصوصية</a> أدناه.</p>
+      <button class="go" type="submit" id="go">أرسل اهتمامي</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <div class="done" role="status" aria-live="polite">
+      <div class="stamp" aria-hidden="true">تم</div>
+      <h2>وصلنا اهتمامك</h2>
+      <p>سنتواصل معك فقط بالقناة التي وافقت عليها.</p>
+      <p>تغيّرت رغبتك؟ راسلنا على <a href="mailto:info@alfax10.com">info@alfax10.com</a> وتُحذف بياناتك.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="how">
+  <div class="wrap">
+    <h2 id="how">الفكرة بوضوح</h2>
+    <ol class="steps">
+      <li><b>العميل يحجز</b><span>يختار الخدمة والوقت المتاح بنفسه من جواله، بلا اتصال ولا انتظار رد.</span></li>
+      <li><b>التذكير يصل</b><span>يصل العميل تذكير تلقائي قبل موعده بالبريد وواتساب، فيقلّ نسيان المواعيد.</span></li>
+      <li><b>أنت ترى كل شيء</b><span>جدول واحد للمواعيد، وتقارير عن الحجوزات تساعدك على اتخاذ القرار.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="light" aria-labelledby="for">
+  <div class="wrap">
+    <h2 id="for">لمن هذه الفكرة؟</h2>
+    <ul class="who">
+      <li>صالونات نسائية</li><li>حلاقون رجاليون</li><li>سبا ومساج</li><li>عيادات أسنان</li><li>عيادات جلدية وتجميل</li><li>مراكز تدريب</li><li>أندية رياضية</li><li>غسيل وعناية سيارات</li>
+    </ul>
+    <p class="note">أي منشأة خدمية تعتمد على المواعيد. نريد أن نسمع منك قبل أن نبني: ما الذي يُتعبك اليوم في الحجوزات؟</p>
+  </div>
+</section>
+
+<section class="privacy" id="privacy" aria-labelledby="pv">
+  <div class="wrap">
+    <h2 id="pv">إشعار الخصوصية</h2>
+    <dl>
+      <dt>الجهة المسؤولة</dt><dd>مؤسسة ألفا إكس 10 للتكنولوجيا (العلامة التجارية AlfaX10)، سجل تجاري 7051628134، العيون، المملكة العربية السعودية. البريد: <a href="mailto:info@alfax10.com">info@alfax10.com</a>.</dd>
+      <dt>ماذا نجمع</dt><dd>اسم المنشأة، ونوع النشاط، والمدينة، واسمك، ورقم جوالك، وبريدك إن أدخلته، وقناة أو قناتَي التواصل التي وافقت عليها، ووقت الموافقة ونص الموافقة الذي رأيته. ونسجّل أيضاً الرابط أو القناة التي جئت منها إن وُجدت في الرابط.</dd>
+      <dt>لماذا نجمعها</dt><dd>لمعرفة مدى اهتمام أصحاب المنشآت بنظام حجز مواعيد إلكتروني، وللتواصل معك بشأن حلول إدارة المواعيد والحجوزات عبر القناة التي اخترتها فقط.</dd>
+      <dt>أين تُحفظ</dt><dd>تُحفظ في نموذج وجدول بيانات على خدمة Google (حساب المؤسسة)، وقد تُعالَج خوادمها خارج المملكة. لا نبيع بياناتك ولا نشاركها مع جهات تسويق أخرى.</dd>
+      <dt>مدة الاحتفاظ</dt><dd>حتى تسحب موافقتك، ونراجع القائمة ونحذف من لم يتجاوب كل اثني عشر شهراً.</dd>
+      <dt>حقوقك</dt><dd>تستطيع طلب الاطلاع على بياناتك أو تصحيحها أو حذفها أو سحب موافقتك بمراسلتنا، ونستجيب خلال مدة معقولة. إن رأيت أن حقك لم يُحفظ فلك التواصل مع الجهة المختصة في المملكة.</dd>
+      <dt>التتبع</dt><dd>لا نستخدم أدوات تحليل أو إعلانات أو ملفات تعريف ارتباط للتتبع في هذه الصفحة.</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><b>مؤسسة ألفا إكس 10 للتكنولوجيا</b> · AlfaX10 · سجل تجاري 7051628134 · <a href="mailto:info@alfax10.com">info@alfax10.com</a></div>
+</footer>
+
+<script>
+/* ===== إعداد الاستقبال: يُملأ بعد إنشاء نموذج Google ===== */
+const CFG = { action:"https://docs.google.com/forms/d/e/1FAIpQLSe3vbwWj2IjbpzSJvfszKDFLxatwRnBUItANnp40sH3AnTIyA/formResponse",
+    fields:{biz:"entry.1346549883",kind:"entry.252628392",city:"entry.1741982959",who:"entry.1316388204",tel:"entry.2103833898",mail:"entry.518289437",consent:"entry.223995858",version:"entry.499171546",source:"entry.1034332249"},
+    consentVersion:"v1-2026-12-10" };
+
+const f = document.getElementById('f'), ticket = document.querySelector('.ticket'),
+      status = document.getElementById('status'), go = document.getElementById('go');
+const CONSENT_TEXT = {
+  mail: "أوافق على أن تراسلني مؤسسة ألفا إكس 10 للتكنولوجيا بالبريد الإلكتروني بشأن حلول إدارة المواعيد والحجوزات.",
+  wa:   "أوافق على أن تراسلني مؤسسة ألفا إكس 10 للتكنولوجيا على واتساب بشأن حلول إدارة المواعيد والحجوزات."
+};
+const setErr = (id,msg,el) => { document.getElementById('e-'+id).textContent = msg||''; if(el) el.setAttribute('aria-invalid', msg?'true':'false'); };
+const digits = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
+
+function validate(){
+  let first=null, ok=true;
+  const need=(id,cond,msg)=>{ const el=f.elements[id]; setErr(id,cond?'':msg,el); if(!cond){ok=false; first=first||el;} };
+  need('biz', f.biz.value.trim().length>1, 'اكتب اسم المنشأة');
+  need('kind', !!f.kind.value, 'اختر نوع النشاط');
+  need('other', f.kind.value!=='نشاط آخر' || f.other.value.trim().length>1, 'اكتب نوع نشاطك');
+  need('city', f.city.value.trim().length>1, 'اكتب المدينة');
+  need('who', f.who.value.trim().length>1, 'اكتب اسمك');
+  const t = digits(f.tel.value);
+  need('tel', /^(05\d{8}|9665\d{8}|5\d{8})$/.test(t), 'اكتب رقم جوال سعودي صحيحاً مثل 05XXXXXXXX');
+  const m = f.mail.value.trim();
+  need('mail', m==='' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m), 'البريد غير صحيح');
+  const anyC = f.c_mail.checked || f.c_wa.checked;
+  setErr('consent', anyC?'':'اختر قناة واحدة على الأقل لنتواصل معك، أو لا تُرسل النموذج');
+  if(!anyC){ok=false; first=first||f.c_mail;}
+  if(f.c_mail.checked && m===''){ setErr('mail','البريد مطلوب إن وافقت على المراسلة به',f.mail); ok=false; first=first||f.mail; }
+  if(first) first.focus();
+  return ok;
+}
+
+f.addEventListener('submit', async e => {
+  e.preventDefault(); status.textContent='';
+  if(f.site.value) return;                       // فخ الروبوتات
+  if(!validate()) return;
+  if(!CFG.action){ status.textContent='الاستقبال غير مفعّل بعد.'; return; }
+  go.disabled=true; go.textContent='جارٍ الإرسال…';
+  const t = digits(f.tel.value), tel = t.startsWith('966')?'0'+t.slice(3):(t.startsWith('5')?'0'+t:t);
+  const consent = [];
+  if(f.c_mail.checked) consent.push('بريد: '+CONSENT_TEXT.mail);
+  if(f.c_wa.checked) consent.push('واتساب: '+CONSENT_TEXT.wa);
+  const q = new URLSearchParams(location.search), fd = new FormData(), F=CFG.fields;
+  fd.append(F.biz,f.biz.value.trim()); fd.append(F.kind,f.kind.value==='نشاط آخر'?('نشاط آخر: '+f.other.value.trim()):f.kind.value); fd.append(F.city,f.city.value.trim());
+  fd.append(F.who,f.who.value.trim()); fd.append(F.tel,tel); fd.append(F.mail,f.mail.value.trim());
+  fd.append(F.consent,consent.join(' | ')); fd.append(F.version,CFG.consentVersion);
+  fd.append(F.source,(q.get('utm_source')||'direct').slice(0,40));
+  try{
+    await fetch(CFG.action,{method:'POST',mode:'no-cors',body:fd});
+    ticket.classList.add('sent'); ticket.scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(err){
+    go.disabled=false; go.textContent='أرسل اهتمامي';
+    status.textContent='تعذّر الإرسال. تحقق من اتصالك وحاول مرة أخرى.';
+  }
+});
+f.kind.addEventListener('change',()=>{const on=f.kind.value==='نشاط آخر';document.getElementById('otherWrap').hidden=!on;if(on)f.other.focus();else{f.other.value='';setErr('other','',f.other);}});
+f.addEventListener('input', e => { if(e.target.id && document.getElementById('e-'+e.target.id)) setErr(e.target.id,'',e.target); });
+</script>
+</body>
+</html>
