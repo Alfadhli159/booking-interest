@@ -81,6 +81,28 @@ input:focus,select:focus{outline:none;border-color:var(--tq-deep);background:#FF
 input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--signal);background:#FFF3F0}
 .err{color:var(--signal);font-size:.88rem;font-weight:700;min-height:0}
 .field[hidden]{display:none}
+.wz{background:#fff;border-radius:1rem;overflow:hidden;box-shadow:0 1.2rem 2.4rem -1rem rgba(22,19,12,.4),0 0 0 1px rgba(0,0,0,.06);color:#102A22;font-size:.9rem}
+.wz-note{background:#E6F6EE;color:#066B4D;font-weight:700;font-size:.78rem;padding:.55rem .9rem}
+.wz-head{background:#066B4D;color:#fff;font-weight:700;padding:.8rem .9rem}
+.wz-steps{list-style:none;margin:0;padding:.7rem .5rem;display:grid;grid-template-columns:repeat(7,1fr);gap:.15rem;border-bottom:1px solid #E5EDE9}
+.wz-steps li{display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.74rem;padding:.4rem 0;border-radius:.6rem;color:#4A5F57}
+.wz-steps i{font-style:normal;width:1.35rem;height:1.35rem;border-radius:50%;border:1px solid #CFDCD6;display:grid;place-items:center;font-size:.65rem}
+.wz-steps li.done i{background:#066B4D;color:#fff;border-color:#066B4D}
+.wz-steps li.cur{background:#E6F6EE;color:#066B4D;font-weight:700}
+.wz-steps li.cur i{background:#066B4D;color:#fff;border-color:#066B4D}
+.wz-body{padding:1rem}
+.wz-body h3{margin:0 0 .5rem;font:700 1.1rem/1.3 var(--display)}
+.wz-date{margin:0 0 .8rem;color:#066B4D;font-weight:700}
+.wz-slots{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1.6rem}
+.wz-slots span{border:1px solid #E1E9E5;border-radius:.8rem;padding:.8rem .8rem;direction:ltr;text-align:left}
+.wz-slots span.sel{background:#E6F6EE;border-color:#066B4D}
+.wz-nav{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.wz-nav span{text-align:center;font-weight:700;padding:.75rem;border-radius:.8rem;border:1px solid #E1E9E5}
+.wz-nav .next{background:#066B4D;color:#fff;border-color:#066B4D}
+.forgrid{display:grid;gap:2rem;align-items:center}
+@media (min-width:1100px){.forgrid{grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:3rem}.forgrid .forall{font-size:clamp(1.2rem,1.65vw,1.5rem)}}
+.mock{margin:0;justify-self:center;width:100%;max-width:26rem}
+
 .forall{font:700 clamp(1.05rem,3.4vw,2.2rem)/1.5 var(--display);margin:0 0 1.5rem;text-wrap:balance}
 @media (min-width:640px){.forall{white-space:nowrap}}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
@@ -280,9 +302,28 @@ footer a{color:var(--sun)}
 <section class="light" aria-labelledby="for">
   <div class="wrap">
     <h2 id="for">لمن هذه الفكرة؟</h2>
+    <div class="forgrid">
+      <div class="fortext">
     <p class="forall">لكل منشأة تحتاج نظام مواعيد لإدارة أعمالها وتعزيز مبيعاتها.</p>
     <p class="note">نريد أن نسمع منك قبل أن نبني: ما الذي يُتعبك اليوم في الحجوزات؟</p>
-  </div>
+        </div>
+      <figure class="mock" aria-label="رسم توضيحي لشاشة حجز مواعيد">
+        <div class="wz" aria-hidden="true">
+          <div class="wz-note">مثال توضيحي للفكرة، وليس نظاماً قائماً.</div>
+          <div class="wz-head">صالون النخبة · عرض تجريبي</div>
+          <ol class="wz-steps">
+            <li class="done"><i>✓</i>الخدمة</li><li class="done"><i>✓</i>الخيارات</li><li class="done"><i>✓</i>اليوم</li><li class="cur"><i>4</i>الوقت</li><li><i>5</i>بياناتك</li><li><i>6</i>المراجعة</li><li><i>7</i>التأكيد</li>
+          </ol>
+          <div class="wz-body">
+            <h3>اختر وقتًا يناسبك</h3>
+            <p class="wz-date">الأربعاء 16 ديسمبر</p>
+            <div class="wz-slots"><span>10:00</span><span class="sel">11:30</span><span>14:00</span><span>16:30</span></div>
+            <div class="wz-nav"><span class="next">التالي</span><span class="prev">السابق</span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+</div>
 </section>
 
 <section class="privacy" id="privacy" aria-labelledby="pv">
